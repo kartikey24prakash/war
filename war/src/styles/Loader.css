@@ -1,0 +1,114 @@
+/* ============================================
+   WAR PULSE — Loader Styles
+   ============================================ */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  z-index: 10000;
+  animation: fadeInUp 0.3s ease;
+}
+
+/* Globe animation */
+.loader__globe {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 8px;
+}
+
+.loader__globe-core {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #1a1a1a, #080808);
+  border: 1px solid var(--accent-red);
+  box-shadow: 0 0 30px rgba(204, 0, 0, 0.4), inset 0 0 20px rgba(204, 0, 0, 0.1);
+}
+
+.loader__globe-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(204, 0, 0, 0.3);
+  animation: spin 3s linear infinite;
+}
+
+.loader__globe-ring--2 {
+  inset: 10px;
+  border-color: rgba(204, 0, 0, 0.2);
+  animation-duration: 2s;
+  animation-direction: reverse;
+}
+
+.loader__globe-ring--3 {
+  inset: 20px;
+  border-color: rgba(204, 0, 0, 0.15);
+  animation-duration: 4s;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) rotateX(60deg); }
+  to   { transform: rotate(360deg) rotateX(60deg); }
+}
+
+/* Title */
+.loader__title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.loader__title-war {
+  color: var(--accent-red-bright);
+  text-shadow: 0 0 20px rgba(255, 26, 26, 0.5);
+}
+
+.loader__title-pulse {
+  color: var(--text-primary);
+}
+
+/* Subtitle */
+.loader__subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Progress bar */
+.loader__bar-wrap {
+  width: 280px;
+  height: 2px;
+  background: var(--border-color);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.loader__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-red-bright));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px var(--accent-red-bright);
+}
+
+/* Status text */
+.loader__status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-red-bright);
+  letter-spacing: 0.15em;
+  min-height: 1.2em;
+  animation: blink 1s ease infinite;
+}
